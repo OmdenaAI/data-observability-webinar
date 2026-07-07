@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: customer_features
+    description: "One feature row per customer for the churn model."
+    # NOTE: the VOLUME check (row count must stay in a healthy band) lives in
+    # dbt/tests/assert_row_count.sql as a small custom test.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: tenure_days
+        tests:
+          - not_null
+      # ---- SCHEMA / contract check ----
+      # If session_minutes arrives empty upstream, avg_session_minutes goes
+      # NULL and this test fails, even though the pipeline ran "successfully".
+      - name: avg_session_minutes
+        tests:
+          - not_null
+      - name: monthly_charges
+        tests:
+          - not_null
+      - name: support_sentiment
+        tests:
+          - not_null
+      - name: churned
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]

@@ -1,0 +1,15 @@
+# Pipeline + database
+dbt-core==1.11.11
+dbt-duckdb==1.10.1
+duckdb==1.5.4
+
+# Data generation
+pandas==3.0.2
+numpy==2.4.4
+
+# Model + drift (used from Day 2 onward)
+scikit-learn==1.8.0
+evidently==0.7.21
+
+# Slack alerts (used from Day 4 onward)
+requests==2.33.1

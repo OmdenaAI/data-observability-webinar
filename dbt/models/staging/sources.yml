@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw tables written by generate_data.py"
+    schema: main
+    tables:
+      - name: raw_customers
+        loaded_at_field: loaded_at
+        # Freshness check: warn if data is >12h old, fail (error) if >24h old.
+        # This is what the freshness failure injection trips.
+        freshness:
+          warn_after: { count: 12, period: hour }
+          error_after: { count: 24, period: hour }
+      - name: raw_events
+        loaded_at_field: loaded_at
+        freshness:
+          warn_after: { count: 12, period: hour }
+          error_after: { count: 24, period: hour }

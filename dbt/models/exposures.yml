@@ -1,0 +1,37 @@
+version: 2
+
+# Exposures declare the *downstream consumers* of dbt models — the things that
+# live outside dbt but depend on its output. They make lineage tell the whole
+# story: customer_features doesn't just sit there, it feeds a model and a monitor.
+# This is what turns the DAG into an impact map ("if this table breaks, these
+# break too") without any extra lineage infrastructure — it's just dbt.
+
+exposures:
+  - name: churn_model
+    label: "Churn Prediction Model"
+    type: ml
+    maturity: high
+    description: >
+      Logistic-regression model that scores each customer's churn risk
+      (train_model.py). Trained on customer_features — so a silent break in
+      those features (empty column, drift) quietly degrades the model. This is
+      the asset the whole observability story is protecting.
+    depends_on:
+      - ref('customer_features')
+    owner:
+      name: Rajesh Kartha
+      email: rajesh.p.kartha@gmail.com
+
+  - name: drift_monitor
+    label: "Feature Drift Monitor (Evidently)"
+    type: application
+    maturity: high
+    description: >
+      Evidently distribution-drift check (check_drift.py) comparing the live
+      customer_features table against the healthy reference snapshot, and
+      alerting P2 when a feature moves. Also consumes customer_features.
+    depends_on:
+      - ref('customer_features')
+    owner:
+      name: Rajesh Kartha
+      email: rajesh.p.kartha@gmail.com

@@ -1,0 +1,14 @@
+name: "churn_observability"
+version: "1.0.0"
+config-version: 2
+
+profile: "churn_observability"
+
+model-paths: ["models"]
+
+models:
+  churn_observability:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

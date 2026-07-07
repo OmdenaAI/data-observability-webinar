@@ -1,0 +1,11 @@
+churn_observability:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Same database file the data generator writes to.
+      # The Makefile sets DUCKDB_PATH to an absolute path so dbt and the
+      # generator always agree, no matter which folder you run from.
+      path: "{{ env_var('DUCKDB_PATH', '../data/churn.duckdb') }}"
+      schema: main
+      threads: 4
